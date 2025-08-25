@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Acortada</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Tu URL acortada</h1>
+    <div class="url-info">
+      <h3>URL Original:</h3>
+      <p><%= urlOriginal %></p>
+      
+      <h3>URL Acortada:</h3>
+      <div class="resultado">
+        <a href="<%= urlAcortada %>" target="_blank"><%= urlAcortada %></a>
+      </div>
+      
+      <p>Copia este enlace para compartirlo</p>
+    </div>
+    <a href="/" class="btn">Volver</a>
+  </div>
+</body>
+</html>
