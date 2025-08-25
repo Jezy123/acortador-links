@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acortador de URLs</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Acortador de URLs</h1>
+      <p class="tagline">Convierte tus enlaces largos en URLs cortas y fáciles de compartir</p>
+    </div>
+
+    <div class="form-container">
+      <form action="/acortar" method="POST">
+        <input type="url" name="urlOriginal" placeholder="Pega tu URL larga aquí" required>
+        <button type="submit">
+          <i class="fas fa-link"></i> Acortar URL
+        </button>
+      </form>
+    </div>
+
+    <div class="urls-section">
+      <h2>URLs recientes</h2>
+      
+      <% if (urls && urls.length > 0) { %>
+        <div class="url-list">
+          <% urls.forEach(url => { %>
+            <div class="url-item">
+              <div class="original-url" title="<%= url.urlOriginal %>">
+                <i class="fas fa-globe"></i> <%= url.urlOriginal %>
+              </div>
+              <div class="short-url-container">
+                <a href="/<%= url.urlAcortada %>" target="_blank" class="short-url" title="localhost:3000/<%= url.urlAcortada %>">
+                  localhost:3000/<%= url.urlAcortada %>
+                </a>
+                <button class="copy-btn" data-url="localhost:3000/<%= url.urlAcortada %>">
+                  <i class="far fa-copy"></i> Copiar
+                </button>
+              </div>
+              <div class="stats">
+                <i class="fas fa-chart-bar"></i> <span>Clicks: <%= url.clicks %></span>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <div class="empty-state">
+          <i class="fas fa-link"></i>
+          <h3>No hay URLs acortadas aún</h3>
+          <p>Acorta tu primera URL y aparecerá aquí</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">URL copiada al portapapeles</div>
+
+  <script>
+    // Funcionalidad para copiar URLs al portapapeles
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const url = this.getAttribute('data-url');
+        navigator.clipboard.writeText(url).then(() => {
+          // Mostrar notificación
+          const toast = document.getElementById('toast');
+          toast.classList.add('show');
+          
+          setTimeout(() => {
+            toast.classList.remove('show');
+          }, 3000);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
